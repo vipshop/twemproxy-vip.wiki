@@ -124,19 +124,12 @@ twem1:
   hash_tag: "{}"
 
   distribution: ketama
-
   auto_eject_hosts: true
-
   timeout: 400
-
   redis: false
-
   replication_mode: 1
-
   write_back_mode: 1
-
   server_connections: 5
-
   servers:
   \- 127.0.0.1:23401:1 server1
   \- 127.0.0.1:23401:1 server2
