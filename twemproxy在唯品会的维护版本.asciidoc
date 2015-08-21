@@ -33,30 +33,30 @@
 **使用方法：**yml配置文件中增加了四个参数：tcpkeepalive，tcpkeepidle，tcpkeepcnt和tcpkeepintvl。
 
 **参数说明：**
-tcpkeepalive参数决定是否开启keepalive机制。两个可选值：true|false。
-tcpkeepidle参数指定tcp连接多长时间空闲后检查时候该连接是否已死。单位为秒。
-tcpkeepcnt参数指定如果客户端一直没有回应，twemproxy要持续几次探测行为。
-tcpkeepintvl参数指定twemproxy开始检查连接后，隔多久进行一次探测。单位为秒。
-tcpkeepalive为true时，其他三个参数才有效。
+    tcpkeepalive参数决定是否开启keepalive机制。两个可选值：true|false。
+    tcpkeepidle参数指定tcp连接多长时间空闲后检查时候该连接是否已死。单位为秒。
+    tcpkeepcnt参数指定如果客户端一直没有回应，twemproxy要持续几次探测行为。
+    tcpkeepintvl参数指定twemproxy开始检查连接后，隔多久进行一次探测。单位为秒。
+    tcpkeepalive为true时，其他三个参数才有效。
 
 **示例：**
-twem1:
-  listen: 127.0.0.1:22122
-  hash: fnv1a_64
-  hash_tag: "{}"
-  distribution: ketama
-  auto_eject_hosts: true
-  timeout: 400
-  redis: false
-  tcpkeepalive: true
-  tcpkeepidle: 800
-  tcpkeepcnt: 3
-  tcpkeepintvl: 60
-  server_connections: 5
-  servers:
-  - 127.0.0.1:23401:1 server1
-  - 127.0.0.1:23401:1 server2
-  - 127.0.0.1:23401:1 server3
+    twem1:
+      listen: 127.0.0.1:22122
+      hash: fnv1a_64
+      hash_tag: "{}"
+      distribution: ketama
+      auto_eject_hosts: true
+      timeout: 400
+      redis: false
+      tcpkeepalive: true
+      tcpkeepidle: 800
+      tcpkeepcnt: 3
+      tcpkeepintvl: 60
+      server_connections: 5
+      servers:
+      - 127.0.0.1:23401:1 server1
+      - 127.0.0.1:23401:1 server2
+      - 127.0.0.1:23401:1 server3
 
 **局限：**暂无。
 
