@@ -1,5 +1,6 @@
+# 新加功能
 
-# 新增命令：replace_server
+## 新增命令：replace_server
 **作用：**替换一个server pool中的server，并更新配置文件。
 
 **使用方法：**replace_server  arg1  arg2
@@ -10,7 +11,7 @@
 
 **局限：**目前仅支持redis:true。
 
-# 日志切割功能
+## 日志切割功能
 **作用：**把twemproxy日志切割成指定大小，并保留一定数量的日志文件。
 
 
@@ -26,7 +27,7 @@
 
 **局限：**选项-C目前最大值可以指定的值为200。
 
-# tcpkeepalive
+## tcpkeepalive
 **作用：**增加Keep-alive的机制可以检测并删除tcp死连接。
 
 **使用方法：**yml配置文件中增加了四个参数：tcpkeepalive，tcpkeepidle，tcpkeepcnt和tcpkeepintvl。
@@ -59,7 +60,7 @@ twem1:
 
 **局限：**暂无。
 
-# 管理功能
+## 管理功能
 **作用：**增加twemproxy的管理接口。
 
 **使用方法： **开启一个端口，专门用于用户登陆管理twemproxy。在nutcracker的启动项中增加了两个选项：-A (--proxy-adm-addr)  -P (--proxy-adm-port)。
@@ -87,7 +88,7 @@ show_watch：在zookeeper查看一个watch。目前仅支持conf watch。
 
 **局限：**find_key和find_keys两个命令在使用的时候，输入的key不能包含空格。目前仅支持conf watch。
 
-# 配置中心
+## 配置中心
 **作用：**使twemproxy在启动的时候可以从配置中心获取配置，并且当配置中心更改了配置后，twemproxy能相应的重新加载配置。
 
 **使用方法：** 
@@ -104,7 +105,7 @@ show_watch：在zookeeper查看一个watch。目前仅支持conf watch。
 
 **局限：**配置内容长度不得超过5000。
 
-# Replication pool
+## Replication pool
 **作用：**使一个server pool（slave）成为另外一个server pool（master）的复制。当存在这种复制关系后，存储命令会同时发送到master pool和slave pool，如果读取命令在master pool中miss，则会穿透到slave pool进行查询并返回结果，如果在slave pool中hit到结果，则可以回写到master pool中。
 
 **使用方法：**yml配置文件中增加了三个参数：replication_from, replication_mode和write_back_mode。
