@@ -116,39 +116,36 @@ replication_mode参数在master pool中配置，可以指定三个值：0（默�
 write_back_mode参数在master pool中配置，可以指定两个值：0（默认）和1。write_back_mode作用于读取命令，当write_back_mode:0，穿透以后，如果在salve pool中hit结果，不回写；当write_back_mode:1，穿透以后，如果在slave pool中hit结果，回写结果到master pool中。
 
 **示例：**
-twem1:
-  listen: 127.0.0.1:22122
+`twem1:`
+  `listen: 127.0.0.1:22122`
+  `hash: fnv1a_64`
+  `hash_tag: "{}"`
+  `distribution: ketama`
+  `auto_eject_hosts: true`
+  `timeout: 400`
+  `redis: false`
+  `replication_mode: 1`
+  `write_back_mode: 1`
+  `server_connections: 5`
+  `servers:`
+  `- 127.0.0.1:23401:1 server1`
+  `- 127.0.0.1:23401:1 server2`
+  `- 127.0.0.1:23401:1 server3`
 
-  hash: fnv1a_64
-
-  hash_tag: "{}"
-
-  distribution: ketama
-  auto_eject_hosts: true
-  timeout: 400
-  redis: false
-  replication_mode: 1
-  write_back_mode: 1
-  server_connections: 5
-  servers:
-  \- 127.0.0.1:23401:1 server1
-  \- 127.0.0.1:23401:1 server2
-  \- 127.0.0.1:23401:1 server3
-
-twem2:
-  listen: 127.0.0.1:22123
-  hash: fnv1a_64
-  hash_tag: "{}"
-  distribution: ketama
-  auto_eject_hosts: true
-  timeout: 400
-  redis: false
-  server_connections: 5
-  replication_from: twem1
-  servers:
-  - 127.0.0.1:23402:1 server1
-  - 127.0.0.1:23402:1 server2
-  - 127.0.0.1:23402:1 server3
+`twem2:`
+  `listen: 127.0.0.1:22123`
+  `hash: fnv1a_64`
+  `hash_tag: "{}"`
+  `distribution: ketama`
+  `auto_eject_hosts: true`
+  `timeout: 400`
+  `redis: false`
+  `server_connections: 5`
+  `replication_from: twem1`
+  `servers:`
+  `- 127.0.0.1:23402:1 server1`
+  `- 127.0.0.1:23402:1 server2`
+  `- 127.0.0.1:23402:1 server3`
  
 
 其中server pool twem2就是server pool twem1的replication pool。
