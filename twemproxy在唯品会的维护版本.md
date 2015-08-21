@@ -63,7 +63,7 @@ twem1:
 ## 管理功能
 **作用：**增加twemproxy的管理接口。
 
-**使用方法： **开启一个端口，专门用于用户登陆管理twemproxy。在nutcracker的启动项中增加了两个选项：-A (--proxy-adm-addr)  -P (--proxy-adm-port)。
+**使用方法：**开启一个端口，专门用于用户登陆管理twemproxy。在nutcracker的启动项中增加了两个选项：-A (--proxy-adm-addr)  -P (--proxy-adm-port)。
 用户使用telnet登陆，即可以执行相应的新增命令（可通过help命令查看）：show_conf，show_oconf，show_pools，show_pool，show_servers，find_key，find_keys，reload_conf，set_watch，del_watch，reset_watch，show_watch。
 
 **参数说明：**
@@ -118,19 +118,29 @@ write_back_mode参数在master pool中配置，可以指定两个值：0（默�
 **示例：**
 twem1:
   listen: 127.0.0.1:22122
+
   hash: fnv1a_64
+
   hash_tag: "{}"
+
   distribution: ketama
+
   auto_eject_hosts: true
+
   timeout: 400
+
   redis: false
+
   replication_mode: 1
+
   write_back_mode: 1
+
   server_connections: 5
+
   servers:
-  - 127.0.0.1:23401:1 server1
-  - 127.0.0.1:23401:1 server2
-  - 127.0.0.1:23401:1 server3
+  \- 127.0.0.1:23401:1 server1
+  \- 127.0.0.1:23401:1 server2
+  \- 127.0.0.1:23401:1 server3
 
 twem2:
   listen: 127.0.0.1:22123
