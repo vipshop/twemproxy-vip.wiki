@@ -1,9 +1,13 @@
 
 # 新增命令：replace_server
 **作用：**替换一个server pool中的server，并更新配置文件。
+
 **使用方法：**replace_server  arg1  arg2
+
 **参数说明：**arg1是被替换server的ip:port ；arg2是新server的ip:port
+
 **示例：**replace_server  10.101.1.10:22122  10.101.1.11:22122
+
 **局限：**目前仅支持redis:true。
 
 # 日志切割功能
