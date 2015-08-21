@@ -116,7 +116,7 @@ replication_mode参数在master pool中配置，可以指定三个值：0（默�
 write_back_mode参数在master pool中配置，可以指定两个值：0（默认）和1。write_back_mode作用于读取命令，当write_back_mode:0，穿透以后，如果在salve pool中hit结果，不回写；当write_back_mode:1，穿透以后，如果在slave pool中hit结果，回写结果到master pool中。
 
 **示例：**
-`twem1:`
+`twem1:`\n
   `listen: 127.0.0.1:22122`
   `hash: fnv1a_64`
   `hash_tag: "{}"`
