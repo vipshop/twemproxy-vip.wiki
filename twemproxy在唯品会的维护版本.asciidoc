@@ -30,6 +30,8 @@
 
 **局限：**选项-C目前最大值可以指定的值为200。
 
+**使用场景：**防止twemproxy太大而造成的磁盘爆满。
+
 ## tcpkeepalive
 **作用：**增加Keep-alive的机制可以检测并删除tcp死连接。
 
@@ -65,6 +67,8 @@
 
 **局限：**暂无。
 
+**使用场景：**twemproxy上层使用lvs时，建议开启该功能。详见：https://github.com/twitter/twemproxy/issues/329
+
 ## 管理功能
 **作用：**增加twemproxy的管理接口。
 
@@ -95,6 +99,8 @@
 
 **局限：**find_key和find_keys两个命令在使用的时候，输入的key不能包含空格。目前仅支持conf watch。
 
+**使用场景：**查看twemproxy当前配置，当前有无监听zookeeper等。
+
 ## 配置中心
 **作用：**使twemproxy在启动的时候可以从配置中心获取配置，并且当配置中心更改了配置后，twemproxy能相应的重新加载配置。
 
@@ -113,6 +119,8 @@
 **示例：**nutcracker  -d  -o  nutcracker.log  -S -K -Z twemproxy123 -z 192.168.0.1:2181, 192.168.0.2:2181
 
 **局限：**配置内容长度不得超过5000。
+
+**使用场景：**twemproxy的配置从zookeeper获取，并且监听zookeeper，适合一个业务中用到多个twemproxy实例的情况。
 
 ## Replication pool
 **作用：**使一个server pool（slave）成为另外一个server pool（master）的复制。当存在这种复制关系后，存储命令会同时发送到master pool和slave pool，如果读取命令在master pool中miss，则会穿透到slave pool进行查询并返回结果，如果在slave pool中hit到结果，则可以回写到master pool中。
@@ -161,3 +169,5 @@
 其中server pool twem2就是server pool twem1的replication pool。
 
 **局限：**master pool和slave pool仅限在同一个yml配置文件。目前仅支持redis:false。暂不支持一主多从。
+
+**使用场景：**适用于避免memcache单点，防穿透问题。
