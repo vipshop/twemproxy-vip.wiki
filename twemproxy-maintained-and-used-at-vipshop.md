@@ -1,23 +1,23 @@
 # New feature
 
 ## new command：replace_server
-**description:**replace a server in the pool, and update Configuration file.
+**description:** Replace a server in the pool, and update Configuration file.
 
-**usage:**replace_server  arg1  arg2
+**usage:** replace_server  arg1  arg2
 
-**parameter:**arg1 is the server's ip:port to be replaced；arg2 is the new server's ip:port
+**parameter:** arg1 is the server's ip:port to be replaced；arg2 is the new server's ip:port
 
-**example:**replace_server  10.101.1.10:22122  10.101.1.11:22122
+**example:** replace_server  10.101.1.10:22122  10.101.1.11:22122
 
-**limit:**now just for redis
+**limit:** Now just for redis
 
-**resolved:**with redis master-slave replication, redis-sentinel and replace_server command, twemproxy+redis can be high-availability.
+**resolved:** With redis master-slave replication, redis-sentinel and replace_server command, twemproxy+redis can be high-availability.
 
 ## log rotate
-**description:**split twemproxy's log file by size, and save a certain number of log files.
+**description:** Split twemproxy's log file by size, and save a certain number of log files.
 
 
-**usage:**add three options for running: -R(--log-rotate)  –M(--log-file-max-size)  –C(--log-file-count).
+**usage:** Add three options for running: -R(--log-rotate)  –M(--log-file-max-size)  –C(--log-file-count).
 
 **parameter:**
 
@@ -26,24 +26,23 @@
 * -C used to set the count of log files to save. the count can be -1, 0 and positive integer. if count=-1, save all the log files; if count=0, just save current log file; if count > 0, save count number log files expect current log file. additional log files' name is "current log file name"+"_"+"split time". default is 10.
 * -M and -C worked just when -R was enabled.
 
-**example:**nutcracker  -d  -o  nutcracker.log  -R  -M 20MB  -C 2
+**example:** Nutcracker  -d  -o  nutcracker.log  -R  -M 20MB  -C 2
 
-**limit:**-C maximum is 200.
+**limit:** -C maximum is 200.
 
-**resolved:**avoid the disk to be filled.
+**resolved:** Avoid the disk to be filled.
 
 ## tcpkeepalive
-**description:**增加Keep-alive的机制可以检测并删除tcp死连接。
+**description:** Add keep-alive to check and kill dead connections.
 
-**usage:**yml配置文件中增加了四个参数：tcpkeepalive，tcpkeepidle，tcpkeepcnt和tcpkeepintvl。
+**usage:** Add four parameters in the yml configuration file: tcpkeepalive, tcpkeepidle, tcpkeepcnt and tcpkeepintvl.
 
 **parameter:**
 
-* tcpkeepalive参数决定是否开启keepalive机制。两个可选值：true|false。
-* tcpkeepidle参数指定tcp连接多长时间空闲后检查时候该连接是否已死。单位为秒。
-* tcpkeepcnt参数指定如果客户端一直没有回应，twemproxy要持续几次探测行为。
-* tcpkeepintvl参数指定twemproxy开始检查连接后，隔多久进行一次探测。单位为秒。
-* tcpkeepalive为true时，其他三个参数才有效。
+* tcpkeepalive: A boolean value that controls if tcp keepalive enabled. Defaults to false.
+* tcpkeepidle: The time value in msec that a connection is in idle, and then twemproxy check this connection whether dead or not.
+* tcpkeepcnt: The number of tcpkeepalive attempt check if one idle connection dead times when the client always had no reply.
+* tcpkeepintvl: The time value in msec that the interval between every tcpkeepalive check when the client always had no reply.
 
 **example:**
 
@@ -67,7 +66,7 @@
 
 **limit:**none.
 
-**resolved:**twemproxy上层使用lvs时，建议开启该功能。详见：https://github.com/twitter/twemproxy/issues/329
+**resolved:** When lvs used upon twemproxy, please enable tcpkeepalive. See: https://github.com/twitter/twemproxy/issues/329
 
 ## 管理功能
 **description:**增加twemproxy的管理接口。
