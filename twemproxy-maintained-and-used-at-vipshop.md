@@ -136,7 +136,7 @@
 ## Replication pool
 **description:** Let one pool as another pool's replication pool. It allows double write for master pool and slave pool. If get/gets miss in master pool, request will penetrate to the slave pool, and if result hit in the slave pool, write back to master pool.
 
-**usage:**yml配置文件中增加了三个参数：replication_from, replication_mode和write_back_mode。
+**usage:** Add four parameters in the yml configuration file: replication_from, replication_mode, penetrate_mode and write_back_mode.
 
 **parameter:**
 
