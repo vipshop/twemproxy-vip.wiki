@@ -125,12 +125,13 @@
 ## Replication pool
 **作用：**使一个server pool（slave）成为另外一个server pool（master）的复制。当存在这种复制关系后，存储命令会同时发送到master pool和slave pool，如果读取命令在master pool中miss，则会穿透到slave pool进行查询并返回结果，如果在slave pool中hit到结果，则可以回写到master pool中。
 
-**使用方法：**yml配置文件中增加了三个参数：replication_from, replication_mode和write_back_mode。
+**使用方法：**yml配置文件中增加了三个参数：replication_from, replication_mode，penetrate_mode和write_back_mode。
 
 **参数说明：**
 
 * replication_from参数在slave pool中配置，指定一个字符串即master pool的名字，此时slave pool就成为了master pool的replication pool。 
 * replication_mode参数在master pool中配置，可以指定三个值：0（默认），1和2。replication_mode作用于存储命令，当replication_mode:0，nutcracker不关心slave pool的执行结果，只返回master pool的结果给用户；当replication_mode:1，如果master pool和slave pool执行结果不一致时，记录到log文件，nutcracker只返回master pool的结果给用户；当replication_mode:2，如果master pool和slave pool执行结果不一致，nutcracker返回master pool和slave pool中最坏的结果给用户。
+* penetrate_mode参数在master pool中配置，可以设置四个值：0, 1, 2, 3。如果0，只有master pool中miss后请求才穿透到slave pool；如果1，只有master pool返回错误后请求才穿透到slave pool；如果2，master pool中miss或者返回错误后请求都穿透到slave pool；如果3，请求不会穿透到slave pool。
 * write_back_mode参数在master pool中配置，可以指定两个值：0（默认）和1。write_back_mode作用于读取命令，当write_back_mode:0，穿透以后，如果在salve pool中hit结果，不回写；当write_back_mode:1，穿透以后，如果在slave pool中hit结果，回写结果到master pool中。
 
 **示例：**
@@ -145,6 +146,7 @@
       redis: false
       replication_mode: 1
       write_back_mode: 1
+      penetrate_mode: 1
       server_connections: 5
       servers:
       - 127.0.0.1:23401:1 server1
